@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Buttons</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);}
+  .wrap{padding:24px;display:flex;flex-direction:column;gap:18px;}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .label{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);width:90px;}
+  .btn{font-family:var(--font-ui);font-weight:700;font-size:16px;line-height:1;border:none;border-radius:64px;padding:12px 24px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow-card);}
+  .btn.primary{background:var(--cyan-500);color:#fff;}
+  .btn.primary:hover{background:#00a3c2;}
+  .btn.secondary{background:#fff;color:var(--fg-strong);border:1px solid var(--zinc-300);}
+  .btn.secondary:hover{background:var(--zinc-100);}
+  .btn .ic{width:16px;height:16px;}
+  .round{width:40px;height:40px;border-radius:64px;background:#fff;border:1px solid var(--zinc-300);box-shadow:var(--shadow-card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+  .round.primary{background:var(--cyan-500);border-color:transparent;color:#fff;}
+  .round.dark{background:var(--zinc-950);border-color:transparent;color:#fff;}
+  .round .ic{width:16px;height:16px;}
+  .ic{display:inline-block;background-color:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;}
+</style></head><body>
+<div class="wrap">
+  <div class="row">
+    <span class="label">Primary</span>
+    <button class="btn primary"><span class="ic" style="-webkit-mask-image:url(../assets/icons/plus.svg);mask-image:url(../assets/icons/plus.svg)"></span>New</button>
+    <button class="btn primary">Save</button>
+  </div>
+  <div class="row">
+    <span class="label">Secondary</span>
+    <button class="btn secondary">Today</button>
+    <button class="btn secondary">This week <span class="ic" style="-webkit-mask-image:url(../assets/icons/angle-down.svg);mask-image:url(../assets/icons/angle-down.svg)"></span></button>
+  </div>
+  <div class="row">
+    <span class="label">Round</span>
+    <span class="round"><span class="ic" style="-webkit-mask-image:url(../assets/icons/angle-left.svg);mask-image:url(../assets/icons/angle-left.svg)"></span></span>
+    <span class="round"><span class="ic" style="-webkit-mask-image:url(../assets/icons/angle-right.svg);mask-image:url(../assets/icons/angle-right.svg)"></span></span>
+    <span class="round"><span class="ic" style="-webkit-mask-image:url(../assets/icons/search.svg);mask-image:url(../assets/icons/search.svg)"></span></span>
+    <span class="round dark"><span class="ic" style="-webkit-mask-image:url(../assets/icons/menu-dots.svg);mask-image:url(../assets/icons/menu-dots.svg)"></span></span>
+    <span class="round primary"><span class="ic" style="-webkit-mask-image:url(../assets/icons/plus.svg);mask-image:url(../assets/icons/plus.svg)"></span></span>
+  </div>
+</div>
+</body></html>

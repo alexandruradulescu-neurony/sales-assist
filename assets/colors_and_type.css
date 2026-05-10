@@ -1,0 +1,135 @@
+/* ============================================================================
+   Sales Assistant Calendar — Design Tokens
+   Colors and type. Pulled from the Figma source of truth.
+   Fonts: Nunito (UI), Nunito Sans (event tiles), SF Pro / SF Compact (iOS chrome).
+   ============================================================================ */
+
+/* Upright weights are loaded from Google Fonts (no upright brand files supplied yet).
+   Italic is a brand asset — bundled locally as a variable font (weight axis 200–1000). */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Nunito+Sans:wght@700&display=swap');
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-weight: 200 1000;          /* full variable weight axis */
+  font-display: swap;
+  src: url('../fonts/Nunito-Italic-VariableFont_wght.ttf') format('truetype-variations'),
+       url('../fonts/Nunito-Italic-VariableFont_wght.ttf') format('truetype');
+}
+
+:root {
+  /* ─────────── Neutrals (Zinc scale, from Figma) ─────────── */
+  --zinc-950: rgb(24, 24, 27);    /* fg-strong, primary text */
+  --zinc-700: rgb(63, 63, 70);
+  --zinc-500: rgb(113, 113, 123); /* muted text, secondary copy */
+  --zinc-400: rgb(159, 159, 169); /* tertiary, dim labels */
+  --zinc-300: rgb(212, 212, 216); /* borders, dividers */
+  --zinc-200: rgb(228, 228, 231); /* light borders, hairlines */
+  --zinc-100: rgb(244, 244, 245); /* canvas surface */
+  --zinc-50:  rgb(250, 250, 250); /* offwhite */
+  --zinc-25:  rgb(252, 252, 252);
+  --white:    rgb(255, 255, 255);
+  --black:    rgb(0, 0, 0);
+
+  /* ─────────── Brand / accent ─────────── */
+  --accent-500: rgb(255, 105, 0);  /* Orange — selection / "today" / new */
+  --accent-700: rgb(159, 45, 0);   /* Orange dark, used as stroke */
+
+  --cyan-500:   rgb(0, 184, 219);  /* Primary CTA, "upcoming" tile fill */
+  --cyan-50:    rgb(236, 254, 255);/* Cyan background tint */
+  --cyan-200:   rgb(162, 244, 253);/* Calendar day-of-week selected pill */
+
+  --violet-500: rgb(151, 71, 255); /* Layout/scaffolding stroke (figma overlay) */
+
+  /* ─────────── Event states (semantic) ─────────── */
+  /* upcoming: cyan fill, white text */
+  --event-upcoming-bg:   rgb(0, 184, 219);
+  --event-upcoming-text: rgb(255, 255, 255);
+
+  /* completed: lime/celery surface, dark olive text */
+  --event-completed-bg:   rgb(236, 252, 202);
+  --event-completed-text: rgb(73, 125, 0);
+  --event-completed-accent: rgb(94, 165, 0);
+
+  /* cancelled: red wash */
+  --event-cancelled-bg:   rgb(255, 226, 226);
+  --event-cancelled-text: rgb(193, 0, 7);
+  --event-cancelled-accent: rgb(199, 0, 54);
+  --event-cancelled-hot:  rgb(251, 44, 54);
+  --event-cancelled-coral:rgb(255, 115, 106);
+
+  /* replanned: sand/peach wash, dark text */
+  --event-replanned-bg:   rgb(255, 237, 212);
+  --event-replanned-text: rgb(24, 24, 27);
+  --event-replanned-meta: rgb(113, 113, 123);
+  --event-replanned-amber:rgb(254, 188, 46);
+
+  /* ─────────── Shadows (from figma) ─────────── */
+  --shadow-tile:   0.5px 1px 1.5px rgba(0,0,0,0.2);          /* event tiles */
+  --shadow-card:   0 1px 4px rgba(0,0,0,0.1);                /* buttons, dropdowns */
+  --shadow-popup:  0 12px 24px rgba(0,0,0,0.1);              /* date picker */
+
+  /* ─────────── Radii ─────────── */
+  --radius-sm: 4px;   /* event tiles */
+  --radius-md: 8px;
+  --radius-lg: 16px;  /* surfaces, cards, popups */
+  --radius-pill: 64px;/* buttons, toggles, filter pills */
+
+  /* ─────────── Spacing scale ─────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ─────────── Type ─────────── */
+  --font-ui: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-tile: 'Nunito Sans', 'Nunito', system-ui, sans-serif;
+
+  /* type sizes — every size that occurs in the figma file */
+  --t-display: 32px;  /* page title (April 2026) */
+  --t-h1:      24px;  /* popup heading */
+  --t-h2:      18px;  /* section heading */
+  --t-body:    16px;  /* button labels, body */
+  --t-meta:    14px;  /* event titles, day labels */
+  --t-caption: 12px;  /* event time, fine print */
+  --t-micro:   10px;  /* day-cell index */
+
+  /* line heights — figma uses 1.0 across the board for tight UI */
+  --lh-tight: 1;
+  --lh-snug:  1.2;
+  --lh-body:  1.4;
+
+  /* ─────────── Semantic foreground ─────────── */
+  --fg-strong: var(--zinc-950);
+  --fg-muted:  var(--zinc-500);
+  --fg-dim:    var(--zinc-400);
+  --fg-on-accent: var(--white);
+
+  --bg-canvas:  var(--zinc-100);
+  --bg-surface: var(--white);
+  --bg-elevated:var(--white);
+  --border:     var(--zinc-300);
+  --border-hairline: var(--zinc-200);
+
+  --focus-ring: var(--cyan-500);
+}
+
+/* ─────────── Semantic typography helpers ─────────── */
+.t-display { font-family: var(--font-ui); font-weight: 800; font-size: var(--t-display); line-height: var(--lh-tight); color: var(--fg-strong); letter-spacing: -0.01em; }
+.t-h1      { font-family: var(--font-ui); font-weight: 700; font-size: var(--t-h1);      line-height: var(--lh-tight); color: var(--fg-strong); }
+.t-h2      { font-family: var(--font-ui); font-weight: 800; font-size: var(--t-h2);      line-height: var(--lh-tight); color: var(--fg-strong); }
+.t-body    { font-family: var(--font-ui); font-weight: 700; font-size: var(--t-body);    line-height: var(--lh-tight); color: var(--fg-strong); }
+.t-meta    { font-family: var(--font-ui); font-weight: 700; font-size: var(--t-meta);    line-height: var(--lh-tight); color: var(--fg-strong); }
+.t-caption { font-family: var(--font-tile); font-weight: 700; font-size: var(--t-caption); line-height: var(--lh-tight); color: var(--fg-muted); letter-spacing: 0.02em; }
+.t-micro   { font-family: var(--font-ui); font-weight: 700; font-size: var(--t-micro);   line-height: var(--lh-tight); color: var(--fg-dim);    letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* tile typography (Nunito Sans, used inside event chips) */
+.tile-time  { font-family: var(--font-tile); font-weight: 700; font-size: 12px; line-height: 1; }
+.tile-title { font-family: var(--font-tile); font-weight: 700; font-size: 14px; line-height: 1; }
+
+/* base reset for design system viewers */
+.ds-card-body { font-family: var(--font-ui); color: var(--fg-strong); }

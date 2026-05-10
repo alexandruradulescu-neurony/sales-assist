@@ -1,0 +1,375 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Tone-down overlay — applied across all screens.
+   Imported AFTER the per-screen styles so it can override.
+   Rule: color earns its place. Cyan is reserved for the primary CTA + brand
+   mark. Status states reduce to neutral gray pills with a small colored dot
+   (or a flat black "active" pill). Avatars are mostly neutral. Stats and
+   methodology pills are all gray. Hover/active stays cyan.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Generic neutralisation ─────────────────────────────────────────── */
+:root{
+  --neutral-pill-bg: var(--zinc-100);
+  --neutral-pill-fg: var(--fg-strong);
+  --neutral-dot: var(--zinc-400);
+  --good-dot: var(--event-completed-accent);
+  --warn-dot: var(--event-replanned-amber);
+  --bad-dot:  var(--event-cancelled-coral);
+}
+
+/* ── Sidebar brand mark stays cyan; counts go neutral ─────────────── */
+.sb a:not(.active) .count{
+  background:transparent !important;
+  color:var(--fg-muted) !important;
+  padding:0 !important;
+  font-weight:700 !important;
+}
+
+/* ─────────── VISITS ─────────── */
+
+/* Stat strip — all numbers black; pulse stays cyan but smaller */
+.stat.total .v,
+.stat.planned .v,
+.stat.precall .v,
+.stat.active .v,
+.stat.debrief .v,
+.stat.complete .v{ color: var(--fg-strong) !important; }
+
+.stat .pulse{
+  width:6px !important; height:6px !important;
+  box-shadow:0 0 0 3px var(--cyan-50) !important;
+}
+
+/* Methodology pills — all neutral gray, no per-method tint */
+.method-pill,
+.method-pill.meddic,
+.method-pill.spin,
+.method-pill.challenger,
+.method-pill.solution{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+}
+
+/* Status pills — reduce to gray pill + colored dot, except Active (black) */
+.status{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+  position:relative;
+  padding-left:22px !important;
+}
+.status::before{
+  content:"";
+  position:absolute; left:9px; top:50%;
+  width:6px; height:6px; border-radius:50%;
+  transform:translateY(-50%);
+  background: var(--neutral-dot);
+}
+.status.planned::before  { background: var(--zinc-400); }
+.status.precall::before  { background: var(--warn-dot); }
+.status.debrief::before  { background: var(--warn-dot); }
+.status.complete::before { background: var(--good-dot); }
+.status.cancelled::before{ background: var(--bad-dot); }
+
+/* Active visit = the only filled dark pill (it's "the now") */
+.status.active{
+  background: var(--zinc-950) !important;
+  color: #fff !important;
+}
+.status.active::before{ background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.25); }
+
+/* Calls column segs — drop green/cyan tints */
+.calls .seg.done,
+.calls .seg.live,
+.calls .seg.todo{ color: var(--fg-muted) !important; }
+.calls .seg.done .ic{ color: var(--good-dot) !important; }
+.calls .seg.live .ic{ color: var(--cyan-500) !important; }
+
+/* Pre-call dot in time column → small dot only */
+.time .pre .dot.cyan { background: var(--cyan-500) !important; }
+.time .pre .dot.green{ background: var(--good-dot) !important; }
+.time .pre .dot.amber{ background: var(--warn-dot) !important; }
+.time .pre .dot.red  { background: var(--bad-dot) !important; }
+
+/* CRM dot — keep semantic */
+/* (already small, semantic) */
+
+/* Avatars — all neutral except the agent itself */
+.agent-cell .av{ background: var(--zinc-200) !important; color: var(--fg-strong) !important; }
+
+/* ─────────── VISIT DETAIL ─────────── */
+
+.subline .method{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+}
+.status-big{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+}
+.status-big .dot{ background: var(--good-dot) !important; }
+
+/* Stepper progress — muted */
+.stepper .row::after{ background: var(--zinc-700) !important; }
+.step.done .bubble{
+  background: var(--zinc-950) !important;
+  border-color: var(--zinc-950) !important;
+  color: #fff !important;
+}
+.step.current .bubble{
+  background: #fff !important;
+  border-color: var(--zinc-950) !important;
+  color: var(--zinc-950) !important;
+  box-shadow: 0 0 0 4px var(--zinc-100) !important;
+}
+
+/* Client KV chips — flatten greens to neutral with dot */
+.kv .sync{ color: var(--fg-strong) !important; }
+.kv .sync .dot{ background: var(--good-dot) !important; }
+.kv .pending .dot{ background: var(--zinc-400) !important; }
+
+/* Attendees — neutralize avatars (keep one cyan for the agent) */
+.attendees .chip .av{ background: var(--zinc-300) !important; color: var(--fg-strong) !important; }
+.attendees .chip[style*="cyan-50"]{ background: var(--zinc-100) !important; color: var(--fg-strong) !important; }
+.attendees .chip[style*="cyan-50"] span{ color: var(--fg-strong) !important; }
+
+/* Call panels — drop the green tint on the icon */
+.call-panel.has .icon-wrap{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+}
+.call-panel .label.played,
+.card h3 .right .pill{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+.card h3 .right .pill .dot{ background: var(--good-dot) !important; }
+
+/* Insights row — all neutral text */
+.ins.up .v, .ins.amber .v{ color: var(--fg-strong) !important; }
+
+/* Snippet quote — drop accent border to neutral */
+.snippet{
+  border-left-color: var(--zinc-300) !important;
+  background: var(--zinc-50) !important;
+}
+.snippet .who{ color: var(--fg-strong) !important; }
+
+/* Synced-to-CRM caption */
+.card h3 .right[style*="completed"]{ color: var(--fg-muted) !important; }
+
+/* Next steps — done state stays black; agent owner avatar = single accent */
+.next-step.done .check{
+  background: var(--zinc-950) !important;
+  border-color: var(--zinc-950) !important;
+}
+.next-step .owner .av{
+  background: var(--zinc-300) !important;
+  color: var(--fg-strong) !important;
+}
+
+/* Manager notes save — keep cyan (primary CTA) */
+/* Method select — neutral */
+
+/* Intel tags — neutral */
+.intel-tags .tag{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+}
+/* Win prob in intel rows — drop green */
+.intel-row .v[style*="completed"]{ color: var(--fg-strong) !important; }
+
+/* Generated prompts — single tint, neutral border */
+.prompt-link .pkind,
+.prompt-link .pkind.post{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+
+/* ─────────── LIVE AGENT ─────────── */
+
+/* Conversation rail scope chips — all neutral */
+.rail .conv .scope,
+.rail .conv .scope.pipeline,
+.rail .conv .scope.team,
+.rail .conv .scope.account{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+.rail .conv .unread{
+  background: var(--zinc-950) !important;
+  color: #fff !important;
+}
+
+/* Header avatar — solid black, no gradient */
+.pane .ph .av{ background: var(--zinc-950) !important; }
+.msg.agent .av{ background: var(--zinc-950) !important; }
+
+/* Online badge — neutral, with pulse */
+.pane .ph .badge{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+.pane .ph .badge .pulse{ background: var(--good-dot) !important; }
+
+/* Agent message bubble — neutral citations */
+.cite, .cite.green, .cite.amber, .cite.red{
+  background: var(--zinc-100) !important;
+  border-color: var(--zinc-200) !important;
+  color: var(--fg-strong) !important;
+}
+.cite .t,
+.cite.green .t,
+.cite.amber .t,
+.cite.red .t{
+  background: var(--zinc-950) !important;
+  color: #fff !important;
+}
+
+/* Bubble bullets — neutral */
+.msg .bubble ul li::before{ background: var(--zinc-400) !important; }
+
+/* Tool card — neutral header icon and risk pills */
+.toolcard .th .ic{ color: var(--fg-muted) !important; }
+.toolcard td .pill.up,
+.toolcard td .pill.dn,
+.toolcard td .pill.flat{
+  background: var(--zinc-100) !important;
+  color: var(--fg-strong) !important;
+  position:relative;
+  padding-left: 18px !important;
+}
+.toolcard td .pill.up::before,
+.toolcard td .pill.dn::before,
+.toolcard td .pill.flat::before{
+  content:""; position:absolute; left:7px; top:50%;
+  width:5px; height:5px; border-radius:50%;
+  transform:translateY(-50%);
+}
+.toolcard td .pill.up::before  { background: var(--good-dot); }
+.toolcard td .pill.dn::before  { background: var(--bad-dot); }
+.toolcard td .pill.flat::before{ background: var(--zinc-400); }
+
+/* Suggested-action chips — drop cyan icon tint */
+.act .ic{ color: var(--fg-muted) !important; }
+
+/* Composer scope active — black, others neutral */
+.composer-card .scope-pill{ background: var(--zinc-100) !important; color: var(--fg-strong) !important; }
+.composer-card .scope-pill.active{ background: var(--zinc-950) !important; color:#fff !important; }
+
+/* Right rail context cards — kill the colored values */
+.ctx-card .row .v[style*="cancelled"],
+.ctx-card .row .v[style*="completed"]{
+  color: var(--fg-strong) !important;
+}
+
+/* Tool toggles — only "on" is cyan; off is neutral */
+.ctx-tools .tool .ic{ color: var(--fg-muted) !important; }
+.ctx-tools .tool .toggle{ background: var(--zinc-300) !important; }
+.ctx-tools .tool:not(.off) .toggle{ background: var(--cyan-500) !important; }
+
+/* Member avatars — all neutral except the agent itself */
+.member .av[style*="zinc-950"]{ background: var(--zinc-950) !important; }
+.member .av[style*="cyan-500"]{ background: var(--zinc-300) !important; color: var(--fg-strong) !important; }
+.member .av[style*="accent-500"]{ background: var(--zinc-300) !important; color: var(--fg-strong) !important; }
+.member .av[style*="linear-gradient"]{ background: var(--cyan-500) !important; }
+.member .badge-on{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+
+/* ─────────── DASHBOARD ─────────── */
+
+/* Stat strip — flatten the colorful tag pills + bar fills */
+.dashboard-app .stat .tag,
+.stat.upcoming .tag,
+.stat.completed .tag,
+.stat.cancelled .tag,
+.stat.replanned .tag,
+.stat.tot .tag,
+.stat.progress .tag{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+}
+
+/* Bars — all neutral except the "upcoming" one (it's the live state) */
+.stat .bar > span,
+.stat.completed .bar > span,
+.stat.cancelled .bar > span,
+.stat.replanned .bar > span,
+.stat.tot .bar > span{ background: var(--zinc-950) !important; }
+.stat.upcoming .bar > span{ background: var(--cyan-500) !important; }
+
+/* Deltas — keep the up/down sign but neutralise the color */
+.stat .v .delta.up,
+.stat .v .delta.down{ color: var(--fg-muted) !important; }
+
+/* Section "see all" link — neutralise unless hovered */
+.section .label .link{ color: var(--fg-muted) !important; }
+.section .label .link:hover{ color: var(--cyan-500) !important; }
+
+/* Alert banner — keep cyan dot, neutralise CTA text */
+.alert .cta{ color: var(--fg-strong) !important; text-decoration: underline; text-decoration-color: var(--zinc-300); text-underline-offset: 3px; }
+.alert .cta:hover{ color: var(--cyan-500) !important; text-decoration-color: var(--cyan-500); }
+
+/* Agent cards — neutralise avatar fills (only the "live" agent stays cyan) */
+.agent .av.a,
+.agent .av.b,
+.agent .av.c{ background: var(--zinc-300) !important; color: var(--fg-strong) !important; }
+
+/* Agent status pill — only "live" stays cyan; idle goes neutral with dot */
+.agent .pill,
+.agent .pill.live,
+.agent .pill.idle{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+  position:relative;
+  padding-left:18px !important;
+}
+.agent .pill::before{
+  content:""; position:absolute; left:7px; top:50%;
+  width:5px; height:5px; border-radius:50%;
+  transform:translateY(-50%);
+  background: var(--zinc-400);
+}
+.agent .pill.live::before{ background: var(--cyan-500); }
+.agent .pill.idle::before{ background: var(--warn-dot); }
+
+/* Agent timeline bars — collapse to 2 colors (neutral + cyan for upcoming) */
+.agent .timeline .b{ background: var(--zinc-200) !important; }
+.agent .timeline .b.up{ background: var(--cyan-500) !important; }
+.agent .timeline .b.cm{ background: var(--zinc-700) !important; }
+.agent .timeline .b.cx,
+.agent .timeline .b.rp{ background: var(--zinc-300) !important; }
+
+/* This-week KPI bars — both neutral except completed (cyan = current week's progress) */
+.kpi.cmp .bar > span{ background: var(--cyan-500) !important; }
+.kpi.suc .bar > span{ background: var(--zinc-950) !important; }
+
+/* Heatmap — collapse cyan ramp to a single neutral ramp */
+.heat .cell.busy   { background: var(--zinc-100) !important; }
+.heat .cell.busier { background: var(--zinc-200) !important; }
+.heat .cell.heavy  { background: var(--zinc-700) !important; color:#fff !important; }
+.heat .cell.heavy .d,
+.heat .cell.heavy .n{ color:#fff !important; }
+.heat .cell.today  { outline-color: var(--zinc-950) !important; }
+
+/* Summary cards — avatars neutral, tag pills neutral with dot */
+.summary .av{ background: var(--zinc-300) !important; color: var(--fg-strong) !important; }
+.summary .body .tag,
+.summary .body .tag.win,
+.summary .body .tag.risk,
+.summary .body .tag.next{
+  background: var(--zinc-100) !important;
+  color: var(--fg-muted) !important;
+  position:relative;
+  padding-left:16px !important;
+}
+.summary .body .tag::before{
+  content:""; position:absolute; left:6px; top:50%;
+  width:5px; height:5px; border-radius:50%;
+  transform:translateY(-50%);
+  background: var(--zinc-400);
+}
+.summary .body .tag.win::before { background: var(--cyan-500); }
+.summary .body .tag.risk::before{ background: var(--bad-dot); }
+.summary .body .tag.next::before{ background: var(--good-dot); }

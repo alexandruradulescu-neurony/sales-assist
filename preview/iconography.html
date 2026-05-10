@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Iconography</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);color:var(--fg-strong);}
+  .wrap{padding:20px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;}
+  .ic-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;border:1px solid var(--zinc-200);border-radius:8px;gap:6px;}
+  .ic{width:24px;height:24px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;}
+  .nm{font-size:9px;font-weight:700;color:var(--fg-muted);line-height:1;text-align:center;}
+</style></head><body>
+<div class="wrap" id="grid"></div>
+<script>
+const icons = ['plus','check','cross','cross-small','ban','search','menu-dots','clock',
+  'angle-down','angle-left','angle-right','angle-square-right','caret-down',
+  'circle-empty','circle-check','circle-x','diamond-empty','diamond-check','diamond-x',
+  'grid','objects-column','id-badge','invite-alt','comment-alt-dots'];
+const g = document.getElementById('grid');
+icons.forEach(n=>{
+  g.insertAdjacentHTML('beforeend', `<div class="ic-card"><span class="ic" style="-webkit-mask-image:url(../assets/icons/${n}.svg);mask-image:url(../assets/icons/${n}.svg)"></span><span class="nm">${n}</span></div>`);
+});
+</script>
+</body></html>

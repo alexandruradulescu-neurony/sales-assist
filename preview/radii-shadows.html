@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Radii & Shadows</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);}
+  .wrap{padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .card{background:#fff;padding:14px;}
+  .demo{height:64px;background:var(--cyan-500);margin-bottom:10px;}
+  .name{font-size:12px;font-weight:800;color:var(--fg-strong);line-height:1;}
+  .px{font-size:11px;color:var(--fg-muted);margin-top:4px;font-feature-settings:'tnum';}
+  .col h3{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-muted);margin:0 0 12px;}
+  .shadow-demo{height:64px;background:#fff;border-radius:8px;margin-bottom:10px;}
+</style></head><body>
+<div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#fff;font-family:var(--font-ui);">
+  <div class="col">
+    <h3>Radii</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div class="card"><div class="demo" style="border-radius:4px"></div><div class="name">sm</div><div class="px">4 px · tiles</div></div>
+      <div class="card"><div class="demo" style="border-radius:8px"></div><div class="name">md</div><div class="px">8 px</div></div>
+      <div class="card"><div class="demo" style="border-radius:16px"></div><div class="name">lg</div><div class="px">16 px · cards</div></div>
+      <div class="card"><div class="demo" style="border-radius:64px"></div><div class="name">pill</div><div class="px">64 px · buttons</div></div>
+    </div>
+  </div>
+  <div class="col">
+    <h3>Shadows</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="card"><div class="shadow-demo" style="box-shadow:var(--shadow-tile)"></div><div class="name">tile</div><div class="px">events · 0.5 1 1.5 / .2</div></div>
+      <div class="card"><div class="shadow-demo" style="box-shadow:var(--shadow-card)"></div><div class="name">card</div><div class="px">buttons · 0 1 4 / .1</div></div>
+      <div class="card"><div class="shadow-demo" style="box-shadow:var(--shadow-popup)"></div><div class="name">popup</div><div class="px">date picker · 0 12 24 / .1</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

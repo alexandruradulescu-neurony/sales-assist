@@ -1,0 +1,170 @@
+/* Visits — extends dashboard.css */
+
+/* Filter bar */
+.filterbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.filterbar .pill{
+  display:inline-flex;align-items:center;gap:8px;
+  height:40px;padding:0 14px 0 16px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:9999px;
+  font-family:var(--font-ui);font-weight:700;font-size:13px;
+  color:var(--fg-strong);white-space:nowrap;
+  cursor:pointer;
+}
+.filterbar .pill .ic{width:10px;height:10px;color:var(--fg-muted);margin-left:2px;}
+.filterbar .pill:hover{border-color:var(--zinc-400);}
+
+.filterbar .search{
+  display:inline-flex;align-items:center;gap:10px;
+  height:40px;padding:0 16px;flex:1;min-width:280px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:9999px;
+}
+.filterbar .search .ic{width:14px;height:14px;color:var(--fg-muted);flex:none;}
+.filterbar .search input{
+  border:none;outline:none;background:transparent;flex:1;
+  font-family:var(--font-ui);font-weight:600;font-size:13px;
+  color:var(--fg-strong);
+}
+.filterbar .search input::placeholder{color:var(--fg-muted);}
+
+.filterbar .meta{
+  font-family:var(--font-tile);font-weight:700;font-size:13px;
+  color:var(--fg-muted);font-feature-settings:'tnum';
+  white-space:nowrap;
+}
+.filterbar .meta strong{color:var(--fg-strong);font-weight:800;}
+
+/* Active live-dot on stat card */
+.stat .livedot{
+  position:absolute;top:18px;right:18px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--cyan-500);
+  box-shadow:0 0 0 4px rgba(0,184,219,.18);
+}
+.stat{position:relative;}
+.stat .sub{
+  margin-top:6px;
+  font-family:var(--font-ui);font-weight:600;font-size:11px;
+  color:var(--fg-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Visits table — §7.9 */
+.vtable{
+  background:#fff;border:1px solid var(--border-hairline);
+  border-radius:16px;overflow:hidden;
+}
+.vtable a.vt-row{text-decoration:none;color:inherit;cursor:pointer;}
+.vtable .vt-head,
+.vtable .vt-row{
+  display:grid;
+  grid-template-columns: 150px 1.05fr 1.4fr 0.95fr 165px 130px 56px 56px;
+  align-items:center;
+  padding:0 24px;
+}
+.vtable .vt-head{
+  height:48px;
+  border-bottom:1px solid var(--border-hairline);
+  font-family:var(--font-ui);font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--fg-muted);
+}
+.vtable .vt-row{
+  min-height:64px;padding-top:12px;padding-bottom:12px;
+  border-bottom:1px solid var(--border-hairline);
+  transition:background-color 120ms ease-out;
+}
+.vtable .vt-row:last-child{border-bottom:none;}
+.vtable .vt-row:hover{background:var(--zinc-50);}
+.vtable .vt-row.now{background:var(--cyan-50);}
+.vtable .vt-row.now:hover{background:#DCF7FB;}
+
+/* Time column */
+.vtable .time{display:flex;flex-direction:column;gap:5px;font-family:var(--font-tile);}
+.vtable .time .hh{font-weight:700;font-size:14px;color:var(--fg-strong);font-feature-settings:'tnum';}
+.vtable .time .sub{font-weight:600;font-size:12px;color:var(--fg-muted);font-feature-settings:'tnum';}
+
+/* Agent column */
+.vtable .who{display:flex;align-items:center;gap:10px;min-width:0;}
+.vtable .who .av{
+  width:28px;height:28px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:11px;flex:none;
+}
+.vtable .who .nm{font-family:var(--font-tile);font-weight:700;font-size:14px;color:var(--fg-strong);}
+
+/* Client column */
+.vtable .client{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.vtable .client .nm{font-family:var(--font-tile);font-weight:700;font-size:14px;color:var(--fg-strong);}
+.vtable .client .ind{font-family:var(--font-tile);font-weight:600;font-size:12px;color:var(--fg-muted);}
+
+/* Methodology — §7.4 plain hairline pill */
+.method-pill{
+  display:inline-flex;align-items:center;
+  height:26px;padding:0 12px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:9999px;
+  font-family:var(--font-ui);font-weight:700;font-size:12px;
+  color:var(--fg-strong);white-space:nowrap;
+}
+
+/* Calls column — pre = circle, post = diamond */
+.calls{display:inline-flex;align-items:center;gap:10px;}
+.calls .seg{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-ui);font-weight:700;font-size:11px;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--fg-muted);
+}
+.calls .seg .ic{width:14px;height:14px;}
+.calls .seg.done{color:var(--fg-strong);}
+.calls .seg.done .ic{color:var(--green-700,#15803D);}
+.calls .seg.live{color:var(--cyan-600);}
+.calls .seg.live .ic{color:var(--cyan-500);}
+.calls .seg.todo .ic{color:var(--zinc-400);}
+
+/* CRM dot */
+.crm{display:inline-flex;align-items:center;justify-content:flex-start;}
+.crm .dot{
+  width:10px;height:10px;border-radius:50%;
+  display:inline-block;
+  box-shadow:0 0 0 3px var(--zinc-100);
+}
+.crm .dot.synced{background:var(--green-700,#15803D);box-shadow:0 0 0 3px #DCFCE7;}
+.crm .dot.pending{background:var(--amber-500,#F59E0B);box-shadow:0 0 0 3px #FEF3C7;}
+.crm .dot.error{background:var(--rose-500,#F43F5E);box-shadow:0 0 0 3px #FFE4E6;}
+
+.vtable .more{
+  width:32px;height:32px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--fg-muted);justify-self:end;
+}
+.vtable .more:hover{background:var(--zinc-100);color:var(--fg-strong);}
+.vtable .more .ic{width:14px;height:14px;}
+
+/* Cancelled row visual: chip handles it; row stays neutral */
+.vtable .vt-row.cancelled .client .nm,
+.vtable .vt-row.cancelled .time .hh{
+  color:var(--fg-muted);
+  text-decoration:line-through;
+  text-decoration-color:var(--zinc-300);
+}
+
+/* Footer summary */
+.vt-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+  border-top:1px solid var(--border-hairline);
+  font-family:var(--font-tile);font-weight:700;font-size:12px;color:var(--fg-muted);
+  font-feature-settings:'tnum';
+}
+.vt-foot .pager{display:inline-flex;align-items:center;gap:6px;}
+.vt-foot .pager button{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border);background:#fff;color:var(--fg-strong);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.vt-foot .pager button .ic{width:10px;height:10px;}
+.vt-foot .pager button:disabled{color:var(--fg-dim);opacity:.5;}

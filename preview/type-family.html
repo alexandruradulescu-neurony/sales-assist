@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Type — Family</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;}
+  .wrap{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-family:var(--font-ui);}
+  .grp{padding:16px;border:1px solid var(--zinc-200);border-radius:12px;display:flex;flex-direction:column;gap:8px;}
+  .name{font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);}
+  .specimen{font-family:var(--font-ui);font-weight:800;font-size:40px;line-height:1;color:var(--fg-strong);}
+  .specimen-tile{font-family:var(--font-tile);font-weight:700;font-size:40px;line-height:1;color:var(--fg-strong);}
+  .italic-row{display:flex;flex-direction:column;gap:4px;}
+  .italic-row .it{font-family:var(--font-ui);font-style:italic;line-height:1;color:var(--fg-strong);}
+  .meta{font-size:11px;color:var(--fg-muted);line-height:1.4;}
+  .weights{display:flex;gap:14px;flex-wrap:wrap;}
+  .weights span{font-size:14px;color:var(--fg-strong);}
+  .badge{display:inline-flex;align-items:center;gap:4px;background:var(--cyan-50);color:var(--cyan-500);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;align-self:flex-start;}
+</style></head><body>
+<div class="wrap">
+  <div class="grp">
+    <div class="name">Nunito · UI / chrome</div>
+    <div class="specimen">Apex – Q3 Planning</div>
+    <div class="weights" style="font-family:var(--font-ui)">
+      <span style="font-weight:500">Medium 500</span>
+      <span style="font-weight:700">Bold 700</span>
+      <span style="font-weight:800">ExtraBold 800</span>
+    </div>
+    <div class="meta">Page titles, buttons, filter pills, sidebar labels.</div>
+  </div>
+  <div class="grp">
+    <div class="name">Nunito Sans · Tile content</div>
+    <div class="specimen-tile">09:00 NorthGate</div>
+    <div class="weights" style="font-family:var(--font-tile)">
+      <span style="font-weight:700">Bold 700</span>
+    </div>
+    <div class="meta">Used inside event chips for time and title. Slightly tighter aperture than Nunito.</div>
+  </div>
+  <div class="grp" style="grid-column:span 2;">
+    <div class="name">Nunito Italic · variable axis <span class="badge">brand asset · local</span></div>
+    <div class="italic-row">
+      <span class="it" style="font-weight:400;font-size:24px;">replanned · in conversation · waiting on prospect</span>
+      <span class="it" style="font-weight:700;font-size:20px;">Quote · "we should revisit pricing"</span>
+      <span class="it" style="font-weight:800;font-size:18px;">Emphasis on a single word inside running copy</span>
+    </div>
+    <div class="meta">Loaded from <code>fonts/Nunito-Italic-VariableFont_wght.ttf</code>. Variable weight 200–1000. Reserve for soft-state labels (replanned, in-progress), inline emphasis, and pull-quotes — never for primary chrome.</div>
+  </div>
+</div>
+</body></html>

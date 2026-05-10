@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Color — Brand & accent</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);}
+  .wrap{padding:20px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .sw{border-radius:10px;border:1px solid var(--zinc-200);overflow:hidden;}
+  .chip{height:84px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:800;font-size:12px;}
+  .chip.dark{color:var(--fg-strong);}
+  .meta{padding:10px 10px 12px;background:#fff;}
+  .name{font-weight:800;font-size:12px;color:var(--fg-strong);line-height:1;}
+  .role{font-weight:700;font-size:10px;color:var(--fg-muted);margin-top:4px;line-height:1.3;}
+  .val{font-weight:500;font-size:10px;color:var(--fg-muted);margin-top:4px;line-height:1;font-feature-settings:'tnum';}
+</style></head><body>
+<div class="wrap">
+  <div class="sw"><div class="chip" style="background:var(--cyan-500)">cyan-500</div><div class="meta"><div class="name">Primary CTA</div><div class="role">Buttons · upcoming tiles</div><div class="val">#00B8DB</div></div></div>
+  <div class="sw"><div class="chip dark" style="background:var(--cyan-200)">cyan-200</div><div class="meta"><div class="name">Selection pill</div><div class="role">Mini-calendar selected day</div><div class="val">#A2F4FD</div></div></div>
+  <div class="sw"><div class="chip dark" style="background:var(--cyan-50)">cyan-50</div><div class="meta"><div class="name">This-week tint</div><div class="role">Current week row</div><div class="val">#ECFEFF</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--accent-500)">orange-500</div><div class="meta"><div class="name">Accent</div><div class="role">Today indicator · cancelled pill</div><div class="val">#FF6900</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--accent-700)">orange-700</div><div class="meta"><div class="name">Accent dark</div><div class="role">Hover · stroke</div><div class="val">#9F2D00</div></div></div>
+</div>
+</body></html>

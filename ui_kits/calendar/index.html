@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales Assistant Calendar — UI Kit</title>
+<link rel="stylesheet" href="../../assets/icons.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="Primitives.jsx"></script>
+<script type="text/babel" src="WeekView.jsx"></script>
+<script type="text/babel" src="DayView.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+function App() {
+  const [view, setView] = useState("week");
+  const [filter, setFilter] = useState("all");
+  const [active, setActive] = useState("calendar");
+
+  const headerLabel = view === "day" ? "Today" : "This week";
+
+  return (
+    <div className="app" data-screen-label={view === "week" ? "01 Week View" : "02 Day View"}>
+      <Sidebar active={active} onNavigate={setActive} />
+      <div className="main">
+        <TopBar
+          view={view}
+          onView={setView}
+          label={headerLabel}
+          onPrev={() => {}}
+          onNext={() => {}}
+        />
+        {view === "day" ? (
+          <>
+            <div className="filterbar">
+              <div className="title-block">
+                <span className="month">Thursday, April 16</span>
+                <span className="year">2026 <Icon name="angle-down" size={20} style={{ color: "var(--fg-muted)" }} /></span>
+              </div>
+              <div className="filter-pills">
+                {[
+                  { id: "all", label: "All", cls: "" },
+                  { id: "upcoming", label: "Upcoming", cls: "upcoming" },
+                  { id: "completed", label: "Completed", cls: "completed" },
+                  { id: "cancelled", label: "Cancelled", cls: "cancelled" },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    className={`pill ${f.cls} ${filter === f.id ? "active" : ""}`}
+                    onClick={() => setFilter(f.id)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <div className="filter-bar-right">
+                <Btn variant="primary" icon="plus">New</Btn>
+                <RoundBtn icon="search" />
+              </div>
+            </div>
+            <DayView filter={filter} />
+          </>
+        ) : (
+          <>
+            <FilterBar
+              title="April"
+              year="2026"
+              filter={filter}
+              onFilter={setFilter}
+              onNew={() => {}}
+              onSearch={() => {}}
+            />
+            <WeekView filter={filter} />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#ECFEFF"/><text x="50" y="64" font-family="Nunito,sans-serif" font-size="44" font-weight="800" text-anchor="middle" fill="#00B8DB">C</text></svg></template>
+</body>
+</html>

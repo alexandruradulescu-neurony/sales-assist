@@ -1,0 +1,121 @@
+/* Calls audit — extends dashboard.css */
+
+/* Show upcoming pill (cyan filled with check on right) */
+.toggle-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  height:40px;padding:0 16px 0 18px;border-radius:9999px;
+  background:var(--cyan-500);color:#fff;border:none;
+  font-family:var(--font-ui);font-weight:700;font-size:13px;
+  box-shadow:var(--shadow-card);white-space:nowrap;
+}
+.toggle-cta .ic{width:14px;height:14px;color:#fff;}
+
+/* 5 stat cards (§7.5 reduced) */
+.stats-5{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.scard{
+  background:#fff;border:1px solid var(--border-hairline);
+  border-radius:16px;padding:20px 22px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.scard .l{
+  font-family:var(--font-ui);font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--fg-muted);
+}
+.scard .v{
+  font-family:var(--font-ui);font-weight:800;font-size:32px;
+  line-height:1;color:var(--fg-strong);font-feature-settings:'tnum';
+}
+.scard.active .v{color:var(--cyan-500);}
+.scard .delta{
+  font-family:var(--font-tile);font-weight:600;font-size:12px;color:var(--fg-muted);
+}
+
+/* Filter bar */
+.filter-bar{display:flex;gap:10px;}
+.fpill{
+  display:inline-flex;align-items:center;gap:10px;
+  height:40px;padding:0 16px;border-radius:9999px;
+  background:#fff;border:1px solid var(--border);
+  font-family:var(--font-ui);font-weight:700;font-size:13px;color:var(--fg-strong);
+  white-space:nowrap;
+}
+.fpill .ic{width:10px;height:10px;color:var(--fg-muted);}
+
+/* Calls table — §7.9 */
+.calltable{
+  background:#fff;border:1px solid var(--border-hairline);
+  border-radius:16px;overflow:hidden;
+}
+.calltable .head, .calltable .row{
+  display:grid;
+  grid-template-columns: 120px 1.5fr 1.3fr 80px 130px 0.9fr;
+  align-items:center;gap:18px;padding:0 24px;
+}
+.calltable .head{
+  height:48px;background:var(--zinc-50);
+  border-bottom:1px solid var(--border-hairline);
+  font-family:var(--font-ui);font-weight:800;font-size:11px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--fg-muted);
+}
+.calltable .row{
+  min-height:60px;padding-top:12px;padding-bottom:12px;
+  border-bottom:1px solid var(--border-hairline);
+  transition:background-color 120ms ease-out;
+}
+.calltable .row:last-child{border-bottom:none;}
+.calltable .row:hover{background:var(--zinc-50);}
+
+.calltable .time{display:flex;flex-direction:column;gap:4px;}
+.calltable .time .d{
+  font-family:var(--font-tile);font-weight:700;font-size:13px;color:var(--fg-strong);
+  font-feature-settings:'tnum';
+}
+.calltable .time .h{
+  font-family:'Nunito Sans',sans-serif;font-weight:600;font-size:12px;color:var(--fg-muted);
+  font-feature-settings:'tnum';
+}
+
+.calltable .who{display:flex;align-items:center;gap:10px;min-width:0;}
+.calltable .who .av{
+  width:28px;height:28px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;font-family:var(--font-ui);font-weight:800;font-size:11px;flex:none;
+  background:var(--zinc-700);
+}
+.calltable .who .av.cyan{background:var(--cyan-500);}
+.calltable .who .av.amber{background:#F59E0B;}
+.calltable .who .nm{
+  font-family:var(--font-tile);font-weight:700;font-size:14px;color:var(--fg-strong);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.calltable .ctx-link{
+  font-family:var(--font-tile);font-weight:700;font-size:14px;
+  color:var(--zinc-950);text-decoration:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+}
+.calltable .ctx-link:hover{text-decoration:underline;text-underline-offset:3px;}
+
+.phase-pill{
+  display:inline-flex;align-items:center;
+  height:22px;padding:0 10px;border-radius:9999px;
+  font-family:var(--font-ui);font-weight:800;font-size:10px;
+  text-transform:uppercase;letter-spacing:.12em;
+}
+.phase-pill.pre{background:var(--cyan-100,#CFFAFE);color:#0E7490;}
+.phase-pill.post{background:var(--amber-100,#FEF3C7);color:#92400E;}
+
+.calltable .details{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-ui);font-weight:700;font-size:13px;color:var(--cyan-500);
+  cursor:pointer;white-space:nowrap;
+}
+.calltable .details:hover{text-decoration:underline;text-underline-offset:3px;}
+.calltable .details .tri{
+  display:inline-block;width:0;height:0;
+  border-left:7px solid var(--cyan-500);
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+}
+.calltable .details.dim{color:var(--fg-muted);cursor:default;}

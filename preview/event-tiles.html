@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Event tiles</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--zinc-100);font-family:var(--font-ui);}
+  .wrap{padding:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .row{display:flex;align-items:center;gap:2px;}
+  .pre{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.2);flex:none;}
+  .post{width:12px;height:12px;background:rgba(0,0,0,.2);transform:rotate(45deg);border-radius:1px;flex:none;margin-left:2px;}
+  .tile{flex:1;border-radius:4px;padding:6px;box-shadow:var(--shadow-tile);display:flex;flex-direction:column;gap:4px;min-height:40px;}
+  .tile .top{display:flex;justify-content:space-between;align-items:center;}
+  .tile .time{font-family:var(--font-tile);font-size:12px;font-weight:700;line-height:1;}
+  .tile .title{font-family:var(--font-tile);font-size:14px;font-weight:700;line-height:1;}
+  .tile .ic{width:12px;height:12px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;}
+  .upcoming{background:var(--event-upcoming-bg);color:#fff;}
+  .completed{background:var(--event-completed-bg);color:var(--event-completed-text);}
+  .completed .time{color:var(--zinc-950);}
+  .cancelled{background:var(--event-cancelled-bg);color:var(--event-cancelled-text);}
+  .cancelled .time{color:var(--zinc-950);}
+  .replanned{background:var(--event-replanned-bg);color:var(--zinc-950);}
+  .replanned .time{color:var(--fg-muted);}
+  .label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-muted);grid-column:span 2;margin-top:6px;}
+</style></head><body>
+<div class="wrap">
+  <div class="row">
+    <span class="pre"></span>
+    <div class="tile upcoming">
+      <div class="top"><span class="time">09:00-10:00</span></div>
+      <span class="title">Apex – Q3 Planning</span>
+    </div>
+    <span class="post"></span>
+  </div>
+  <div class="row">
+    <span class="pre"></span>
+    <div class="tile completed">
+      <div class="top"><span class="time">09:00-10:00</span><span class="ic" style="-webkit-mask-image:url(../assets/icons/check.svg);mask-image:url(../assets/icons/check.svg);color:var(--event-completed-accent)"></span></div>
+      <span class="title">NorthGate – Discovery</span>
+    </div>
+    <span class="post"></span>
+  </div>
+  <div class="row">
+    <div class="tile cancelled">
+      <div class="top"><span class="time">10:00-11:00</span><span class="ic" style="-webkit-mask-image:url(../assets/icons/ban.svg);mask-image:url(../assets/icons/ban.svg);color:var(--event-cancelled-accent)"></span></div>
+      <span class="title">Cobalt – Check-in</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="tile replanned">
+      <div class="top"><span class="time">15:00-18:00</span></div>
+      <span class="title">Clearwater – Kickoff</span>
+    </div>
+  </div>
+</div>
+</body></html>

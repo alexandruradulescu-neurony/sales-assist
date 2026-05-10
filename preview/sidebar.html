@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sidebar</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--zinc-100);font-family:var(--font-ui);}
+  .wrap{padding:0;display:flex;height:340px;}
+  aside{width:64px;background:#fff;border:1px solid var(--zinc-300);border-left:none;display:flex;flex-direction:column;align-items:center;padding:12px;gap:16px;}
+  .nav{width:40px;height:40px;border-radius:64px;display:flex;align-items:center;justify-content:center;color:var(--fg-strong);}
+  .nav.active{background:var(--zinc-950);color:#fff;}
+  .nav.muted{color:var(--fg-muted);}
+  .ic{width:20px;height:20px;background:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;}
+  .div{width:40px;height:1px;background:var(--zinc-300);}
+  .avatar{width:40px;height:40px;border-radius:50%;background:url('../assets/avatar-portrait.png') center/cover;margin-top:auto;}
+  main{flex:1;background:var(--zinc-100);padding:24px;color:var(--fg-muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+</style></head><body>
+<div class="wrap">
+  <aside>
+    <span class="nav muted"><span class="ic" style="-webkit-mask-image:url(../assets/icons/angle-square-right.svg);mask-image:url(../assets/icons/angle-square-right.svg)"></span></span>
+    <span class="nav muted"><span class="ic" style="-webkit-mask-image:url(../assets/icons/grid.svg);mask-image:url(../assets/icons/grid.svg)"></span></span>
+    <span class="nav muted"><span class="ic" style="-webkit-mask-image:url(../assets/icons/id-badge.svg);mask-image:url(../assets/icons/id-badge.svg)"></span></span>
+    <span class="nav active"><span class="ic" style="-webkit-mask-image:url(../assets/icons/objects-column.svg);mask-image:url(../assets/icons/objects-column.svg)"></span></span>
+    <span class="nav muted"><span class="ic" style="-webkit-mask-image:url(../assets/icons/comment-alt-dots.svg);mask-image:url(../assets/icons/comment-alt-dots.svg)"></span></span>
+    <div class="div"></div>
+    <span class="nav muted"><span class="ic" style="-webkit-mask-image:url(../assets/icons/menu-dots.svg);mask-image:url(../assets/icons/menu-dots.svg)"></span></span>
+    <span class="avatar"></span>
+  </aside>
+  <main>App canvas →</main>
+</div>
+</body></html>

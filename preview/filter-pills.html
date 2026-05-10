@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Filter pills · view toggle</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);}
+  .wrap{padding:24px;display:flex;flex-direction:column;gap:18px;}
+  .label{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);}
+  .group{background:var(--zinc-100);border:1px solid var(--zinc-200);border-radius:64px;padding:0;display:inline-flex;height:40px;align-items:center;}
+  .pill{font-family:var(--font-ui);font-weight:700;font-size:16px;color:var(--fg-strong);padding:0 16px;height:40px;display:inline-flex;align-items:center;border-radius:64px;border:2px solid transparent;cursor:pointer;}
+  .pill.deselected{color:var(--fg-muted);}
+  .pill.dark{background:var(--zinc-950);color:#fff;border-color:var(--zinc-100);}
+  .pill.cyan{background:var(--cyan-500);color:#fff;border-color:var(--zinc-100);}
+  .pill.green{background:var(--event-completed-accent);color:#fff;border-color:var(--zinc-100);}
+  .pill.red{background:var(--accent-500);color:#fff;border-color:var(--zinc-100);}
+  .pill .ic{width:16px;height:16px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;margin-right:6px;}
+</style></head><body>
+<div class="wrap">
+  <div>
+    <div class="label">View toggle (chrome)</div>
+    <div class="group" style="margin-top:8px;">
+      <span class="pill dark"><span class="ic" style="-webkit-mask-image:url(../assets/icons/grid.svg);mask-image:url(../assets/icons/grid.svg)"></span></span>
+      <span class="pill dark">Week</span>
+      <span class="pill deselected">Day</span>
+    </div>
+  </div>
+  <div>
+    <div class="label">Filter pills (event-state mapped color)</div>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <span class="pill dark">All</span>
+      <span class="pill cyan">Upcoming</span>
+      <span class="pill green">Completed</span>
+      <span class="pill red">Cancelled</span>
+    </div>
+  </div>
+</div>
+</body></html>

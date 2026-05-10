@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Color — Event states</title>
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  html,body{margin:0;background:#fff;font-family:var(--font-ui);}
+  .wrap{padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .grp{border:1px solid var(--zinc-200);border-radius:12px;padding:12px;}
+  .label{font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:8px;}
+  .tile{border-radius:4px;padding:6px;box-shadow:var(--shadow-tile);height:44px;display:flex;flex-direction:column;justify-content:space-between;}
+  .tile .time{font-family:var(--font-tile);font-size:12px;font-weight:700;line-height:1;}
+  .tile .title{font-family:var(--font-tile);font-size:14px;font-weight:700;line-height:1;}
+  .row{display:flex;gap:6px;margin-top:8px;}
+  .swatch{flex:1;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,0.05);}
+  .meta{font-size:9px;font-weight:700;color:var(--fg-muted);margin-top:5px;font-feature-settings:'tnum';line-height:1.3;}
+</style></head><body>
+<div class="wrap">
+  <div class="grp">
+    <div class="label">Upcoming</div>
+    <div class="tile" style="background:var(--event-upcoming-bg)">
+      <span class="time" style="color:#fff">09:00-10:00</span>
+      <span class="title" style="color:#fff">NorthGate – Discovery</span>
+    </div>
+    <div class="row">
+      <div class="swatch" style="background:var(--event-upcoming-bg)"></div>
+    </div>
+    <div class="meta">bg #00B8DB · text #FFF</div>
+  </div>
+  <div class="grp">
+    <div class="label">Completed</div>
+    <div class="tile" style="background:var(--event-completed-bg)">
+      <span class="time" style="color:var(--event-completed-text)">09:00-10:00</span>
+      <span class="title" style="color:var(--event-completed-text)">NorthGate – Discovery</span>
+    </div>
+    <div class="row">
+      <div class="swatch" style="background:var(--event-completed-bg)"></div>
+      <div class="swatch" style="background:var(--event-completed-text)"></div>
+      <div class="swatch" style="background:var(--event-completed-accent)"></div>
+    </div>
+    <div class="meta">bg #ECFCCA · text #497D00</div>
+  </div>
+  <div class="grp">
+    <div class="label">Cancelled</div>
+    <div class="tile" style="background:var(--event-cancelled-bg)">
+      <span class="time" style="color:var(--fg-strong)">09:00-10:00</span>
+      <span class="title" style="color:var(--event-cancelled-text)">NorthGate – Discovery</span>
+    </div>
+    <div class="row">
+      <div class="swatch" style="background:var(--event-cancelled-bg)"></div>
+      <div class="swatch" style="background:var(--event-cancelled-text)"></div>
+      <div class="swatch" style="background:var(--event-cancelled-coral)"></div>
+    </div>
+    <div class="meta">bg #FFE2E2 · text #C10007</div>
+  </div>
+  <div class="grp">
+    <div class="label">Replanned</div>
+    <div class="tile" style="background:var(--event-replanned-bg)">
+      <span class="time" style="color:var(--event-replanned-meta)">09:00-10:00</span>
+      <span class="title" style="color:var(--event-replanned-text)">NorthGate – Discovery</span>
+    </div>
+    <div class="row">
+      <div class="swatch" style="background:var(--event-replanned-bg)"></div>
+      <div class="swatch" style="background:var(--event-replanned-text)"></div>
+      <div class="swatch" style="background:var(--event-replanned-amber)"></div>
+    </div>
+    <div class="meta">bg #FFEDD4 · text #18181B</div>
+  </div>
+</div>
+</body></html>
